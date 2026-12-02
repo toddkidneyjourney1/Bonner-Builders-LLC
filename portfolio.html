@@ -1,303 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | Bonner Builders LLC</title>
-  <link rel="stylesheet" href="style.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "GeneralContractor",
-      "name": "Bonner Builders LLC",
-      "image": "https://bonner-builders-llc.com/assets/logo.png",
-      "telephone": "(603) 707-0049",
-      "email": "bonnerbuilders@yahoo.com",
-      "areaServed": "Lakes Region, NH",
-      "url": "https://bonner-builders-llc.com"
-    }
-  </script>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --page-max: 1320px;
-      --card-radius: 14px;
-      --page-bg-blue: #1e3a5f; /* Full-page brand blue */
-      --card-blue-1: #112238;  /* Deeper navy so cards contrast against blue page */
-      --card-blue-2: #152942;
-      --accent-gold: #f3c65f;
-      --accent-bronze: #d99b43;
-      --accent-ice: #7ab2ff;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    /* !important overrides style.css so the entire page background turns blue */
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--page-bg-blue) !important;
-      background: var(--page-bg-blue) !important;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .portfolio-section-header {
-      width: min(100% - 2rem, var(--page-max));
-      margin: clamp(32px, 4vw, 48px) auto 0;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .portfolio-main-title {
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      color: #ffffff !important;
-      margin: 0 0 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .portfolio-subtitle {
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      color: #dbeafe !important;
-      max-width: 680px;
-      margin: 0 auto 18px;
-      line-height: 1.5;
-    }
-
-    .title-divider {
-      width: 80px;
-      height: 4px;
-      background-color: var(--accent-gold);
+    /* Responsive Portfolio & Wood & Clay Card 2 Gallery Styling */
+    .portfolio-section {
+      max-width: 1200px;
       margin: 0 auto;
-      border-radius: 2px;
+      padding: 2.5rem 1.5rem;
     }
 
-    .portfolio-container {
-      width: min(100% - 2rem, var(--page-max));
-      margin: clamp(28px, 4vw, 40px) auto clamp(48px, 6vw, 64px);
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      flex-wrap: wrap;
-      gap: 36px;
-    }
-
-    .project-card {
-      flex: 1 1 420px;
-      max-width: 520px;
-      background: var(--card-blue-1);
-      border-radius: var(--card-radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-top: 6px solid var(--accent-gold);
-    }
-
-    .project-card:nth-child(1) {
-      border-top-color: var(--accent-ice);
-      background: var(--card-blue-1);
-    }
-
-    .project-card:nth-child(2) {
-      border-top-color: var(--accent-gold);
-      background: var(--card-blue-2);
-    }
-
-    .project-card:nth-child(3) {
-      border-top-color: var(--accent-bronze);
-      background: var(--card-blue-1);
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .card-header {
-      padding: 22px 20px 14px;
+    .portfolio-header {
       text-align: center;
-      min-height: 85px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin-bottom: 2.5rem;
     }
 
-    .project-title {
-      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-      color: #ffffff;
-      margin: 0;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
     }
 
-    .partner-link {
-      color: var(--accent-gold);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 2px;
-      transition: color 0.2s ease, text-decoration-color 0.2s ease;
-    }
-
-    .partner-link:hover {
-      color: #ffffff;
-      text-decoration-color: #ffffff;
-    }
-
-    .card-img-container {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #0b1624;
-      overflow: hidden;
-      display: block;
-      border-top: 3px solid #ffffff;
-      border-bottom: 3px solid #ffffff;
-    }
-
-    .card-img-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-      display: block;
-    }
-
-    .project-card:hover .card-img-container img {
-      transform: scale(1.04);
-    }
-
-    .card-footer {
-      padding: 18px 20px 22px;
-      text-align: center;
-      margin-top: auto;
-    }
-
-    .gallery-btn {
-      display: inline-block;
-      background: var(--accent-gold);
-      color: #112238;
-      font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
-      font-size: 0.95rem;
-    }
-
-    .gallery-btn:hover {
+    .portfolio-card {
       background: #ffffff;
-      color: #112238;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+      border-top: 4px solid #1b365d;
+    }
+
+    .portfolio-card h2 {
+      margin-top: 0;
+      color: #1b365d;
+    }
+
+    .portfolio-card p {
+      line-height: 1.6;
+      color: #333333;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-gallery img:hover {
       transform: scale(1.02);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
     }
 
-    footer {
-      background-color: var(--card-blue-1) !important;
+    .card-actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .btn-gallery {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      background-color: #1b365d;
       color: #ffffff;
-      text-align: center;
-      padding: 24px;
-      margin-top: auto;
-      border-top: 4px solid var(--accent-gold);
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
     }
 
-    footer p {
-      margin: 6px 0;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 640px) {
-      .portfolio-container {
-        gap: 24px;
-      }
-
-      .project-card {
-        flex: 1 1 100%;
-        max-width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .project-card, .card-img-container img, .gallery-btn, .partner-link {
-        transition: none;
-      }
+    .btn-gallery:hover {
+      background-color: #2a4d82;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="logo-side">
-      <img src="assets/logo.png" alt="Bonner Builders Logo" decoding="async" />
-    </div>
-    <div class="header-info">
-      <h3>Bonner Builders LLC</h3>
-      <p>📞 (603) 707-0049</p>
-      <p>✉️ bonnerbuilders@yahoo.com</p>
-      <p>📍 Lakes Region, NH</p>
-    </div>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Bonner Builders LLC Logo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="join.html">Join Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="services.html">Services</a>
-    <a href="testimonials.html">Testimonials</a>
-    <a href="join.html">Join Us</a>
-    <a href="contact.html">Contact</a>
-    <a href="about.html">About</a>
-  </nav>
+  <main class="portfolio-section">
+    <div class="portfolio-header">
+      <h1>Our Portfolio &amp; Builder Partnerships</h1>
+      <p>Custom residential carpentry, framing, and finish work across New Hampshire's Lakes Region.</p>
+    </div>
 
-  <!-- Title Section Above Cards -->
-  <section class="portfolio-section-header">
-    <h1 class="portfolio-main-title">Our Project Portfolio</h1>
-    <p class="portfolio-subtitle">Explore our featured residential builds, custom craftsmanship, and trusted builder partnerships across the Lakes Region.</p>
-    <div class="title-divider"></div>
-  </section>
+    <div class="portfolio-grid">
 
-  <main class="portfolio-container">
-    
-    <!-- Card 1: Featured Gallery Collection -->
-    <article class="project-card">
-      <div class="card-header">
-        <h2 class="project-title">Featured Gallery Collection</h2>
-      </div>
-      <a href="featured-gallery.html" class="card-img-container" aria-label="View Featured Collection Gallery">
-        <img src="assets/featured/featuredcarriage.jpeg" alt="Featured collection project showcase image" loading="eager" decoding="async" />
-      </a>
-      <div class="card-footer">
-        <a href="featured-gallery.html" class="gallery-btn">View Full Gallery (8 Photos)</a>
-      </div>
-    </article>
+      <!-- Card 1: Featured Projects -->
+      <article class="portfolio-card" id="card-1-featured">
+        <h2>Featured Projects</h2>
+        <p>Custom residential builds, lakeside renovations, and detailed interior trim craftsmanship by Bonner Builders LLC.</p>
+        <div class="card-gallery">
+          <img src="assets/featuredslake.jpg" alt="Bonner Builders Featured Lakefront Project" loading="lazy">
+          <img src="assets/bb%20(10).jpg" alt="Bonner Builders Custom Carpentry" loading="lazy">
+          <img src="assets/bb%20(14).jpg" alt="Bonner Builders Residential Framing" loading="lazy">
+          <img src="assets/bb%20(15).jpg" alt="Bonner Builders Finish Work" loading="lazy">
+        </div>
+        <div class="card-actions">
+          <a href="featured-gallery.html" class="btn-gallery">View Full Featured Gallery</a>
+        </div>
+      </article>
 
-    <!-- Card 2: Wood & Clay Partnership -->
-    <article class="project-card">
-      <div class="card-header">
-        <h2 class="project-title">
-          Partnership with <a href="https://www.woodandclay.com" class="partner-link" target="_blank" rel="noopener noreferrer">Wood & Clay, Inc.</a> — Lakes Region, NH
-        </h2>
-      </div>
-      <a href="wood-and-clay-gallery.html" class="card-img-container" aria-label="View Wood and Clay Partnership Gallery">
-        <img src="assets/wcmain house.jpg" alt="Wood and Clay home project" loading="lazy" decoding="async" />
-      </a>
-      <div class="card-footer">
-        <a href="wood-and-clay-gallery.html" class="gallery-btn">View Full Gallery (10 Photos)</a>
-      </div>
-    </article>
+      <!-- Card 2: Wood & Clay, Inc. -->
+      <article class="portfolio-card" id="card-2-wood-and-clay">
+        <h2>Wood &amp; Clay, Inc.</h2>
+        <p>Collaborative custom home construction, lakeside main residences, and guesthouse carpentry crafted in partnership with Wood &amp; Clay, Inc.</p>
+        <div class="card-gallery">
+          <img src="assets/wcmain%20house.jpg" alt="Wood and Clay Main House" loading="lazy">
+          <img src="assets/wclake.jpg" alt="Wood and Clay Lakefront View" loading="lazy">
+          <img src="assets/wcguesthouse%20(26).jpg" alt="Wood and Clay Guesthouse Exterior" loading="lazy">
+          <img src="assets/wcguesthouse2.jpg" alt="Wood and Clay Guesthouse Detail" loading="lazy">
+          <img src="assets/wchouse..jpeg" alt="Wood and Clay Custom Residence" loading="lazy">
+          <img src="assets/wchouse10.jpeg" alt="Wood and Clay House View 10" loading="lazy">
+          <img src="assets/wchouse11.jpg" alt="Wood and Clay House View 11" loading="lazy">
+          <img src="assets/wchouse12.jpg" alt="Wood and Clay House View 12" loading="lazy">
+          <img src="assets/wchouse17.jpg" alt="Wood and Clay House View 17" loading="lazy">
+          <img src="assets/wchouse18.jpeg" alt="Wood and Clay House View 18" loading="lazy">
+        </div>
+        <div class="card-actions">
+          <a href="wood-and-clay-gallery.html" class="btn-gallery">View Wood &amp; Clay Gallery</a>
+        </div>
+      </article>
 
+      <!-- Card 3: William Doucette Building Company -->
+      <article class="portfolio-card" id="card-3-william-doucette">
+        <h2>William Doucette Building Company</h2>
+        <p>High-precision structural framing, exterior millwork, and custom home building partnerships with William Doucette Building Company.</p>
+        <div class="card-gallery">
+          <img src="assets/bb%20(22).jpg" alt="William Doucette Partnership Project 1" loading="lazy">
+          <img src="assets/bb%20(27).jpg" alt="William Doucette Partnership Project 2" loading="lazy">
+          <img src="assets/bb%20(29).jpg" alt="William Doucette Partnership Project 3" loading="lazy">
+          <img src="assets/bb%20(31).jpg" alt="William Doucette Partnership Project 4" loading="lazy">
+        </div>
+        <div class="card-actions">
+          <a href="william-doucette-building.html" class="btn-gallery">View William Doucette Gallery</a>
+        </div>
+      </article>
+
+    </div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Bonner Builders LLC. All rights reserved.</p>
-    <p>Serving the Lakes Region, NH | (603) 707-0049</p>
+    <div class="footer-content">
+      <p>&copy; 2026 Bonner Builders LLC. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="assets/facebook.svg" alt="Facebook">
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="assets/instagram.svg" alt="Instagram">
+        </a>
+      </div>
+    </div>
   </footer>
+
 </body>
 </html>
